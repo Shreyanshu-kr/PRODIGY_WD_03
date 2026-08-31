@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe | Game</title>
+
+    <link rel="stylesheet" href="1.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="logo">
+
+                <div class="logo-box">
+                    ✕
+                </div>
+
+                <div>
+                    <h1>Tic Tac Toe</h1>
+                    <p>A small game with a little personality.</p>
+                </div>
+
+            </div>
+
+            <button
+                class="theme-btn"
+                id="themeBtn"
+                title="Change theme">
+                🌙
+            </button>
+
+        </header>
+
+
+        <!-- GAME MODE -->
+        <section class="mode-box">
+
+            <button
+                class="mode-btn active"
+                data-mode="player">
+                👥 Two Players
+            </button>
+
+            <button
+                class="mode-btn"
+                data-mode="computer">
+                🤖 Play vs AI
+            </button>
+
+        </section>
+
+
+        <!-- PLAYER SETTINGS -->
+        <section class="settings-card">
+
+            <div class="settings-title">
+                <span>GAME SETTINGS</span>
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="input-group">
+
+                    <label id="playerXLabel">
+                        Player X
+                    </label>
+
+                    <input
+                        type="text"
+                        id="playerXInput"
+                        maxlength="14"
+                        value="Player X"
+                        placeholder="Enter name">
+
+                </div>
+
+
+                <div class="vs-text">
+                    VS
+                </div>
+
+
+                <div class="input-group">
+
+                    <label id="playerOLabel">
+                        Player O
+                    </label>
+
+                    <input
+                        type="text"
+                        id="playerOInput"
+                        maxlength="14"
+                        value="Player O"
+                        placeholder="Enter name">
+
+                </div>
+
+            </div>
+
+
+            <!-- AI DIFFICULTY -->
+
+            <div
+                class="difficulty-area"
+                id="difficultyArea">
+
+                <label>
+                    AI Difficulty
+                </label>
+
+                <div class="difficulty-buttons">
+
+                    <button
+                        class="difficulty-btn"
+                        data-difficulty="easy">
+                        Easy
+                    </button>
+
+                    <button
+                        class="difficulty-btn active"
+                        data-difficulty="medium">
+                        Medium
+                    </button>
+
+                    <button
+                        class="difficulty-btn"
+                        data-difficulty="hard">
+                        Impossible
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCOREBOARD -->
+        <section class="scoreboard">
+
+            <div class="score-card player-x">
+
+                <div class="symbol">
+                    X
+                </div>
+
+                <div>
+                    <small id="scoreXName">
+                        PLAYER X
+                    </small>
+
+                    <strong id="scoreX">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="score-card draws">
+
+                <div class="symbol">
+                    =
+                </div>
+
+                <div>
+                    <small>
+                        DRAWS
+                    </small>
+
+                    <strong id="scoreDraw">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="score-card player-o">
+
+                <div class="symbol">
+                    O
+                </div>
+
+                <div>
+
+                    <small id="scoreOName">
+                        PLAYER O
+                    </small>
+
+                    <strong id="scoreO">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME CARD -->
+        <main class="game-card">
+
+            <!-- GAME HEADER -->
+            <div class="game-header">
+
+                <div>
+
+                    <span class="round-label">
+                        CURRENT TURN
+                    </span>
+
+                    <h2 id="turnText">
+                        Player X's turn
+                    </h2>
+
+                </div>
+
+
+                <div class="game-info">
+
+                    <div
+                        class="game-timer"
+                        id="gameTimer">
+                        00:00
+                    </div>
+
+                    <div
+                        id="gameStatus"
+                        class="game-status">
+                        ● PLAYING
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI THINKING -->
+            <div
+                class="thinking"
+                id="thinking">
+
+                <span>AI is thinking</span>
+
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+            <!-- BOARD -->
+            <div class="board-wrapper">
+
+                <div
+                    class="winning-line"
+                    id="winningLine">
+                </div>
+
+                <div
+                    class="board"
+                    id="board">
+
+                    <button
+                        class="cell"
+                        data-index="0">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="1">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="2">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="3">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="4">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="5">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="6">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="7">
+                    </button>
+
+                    <button
+                        class="cell"
+                        data-index="8">
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME BUTTONS -->
+            <div class="game-buttons">
+
+                <button
+                    id="newGameBtn"
+                    class="new-game">
+                    ↻ New Game
+                </button>
+
+                <button
+                    id="resetScoreBtn"
+                    class="reset-score">
+                    Reset Score
+                </button>
+
+            </div>
+
+
+            <div class="keyboard-help">
+
+                <kbd>1-9</kbd>
+                Play
+
+                <span>•</span>
+
+                <kbd>R</kbd>
+                New Game
+
+                <span>•</span>
+
+                <kbd>D</kbd>
+                Theme
+
+            </div>
+
+        </main>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <span>YOUR STATS</span>
+                    <h3>Match performance</h3>
+                </div>
+
+                <div
+                    class="streak"
+                    id="streakText">
+                    🔥 0 streak
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div>
+                    <strong id="totalGames">
+                        0
+                    </strong>
+
+                    <small>
+                        Games
+                    </small>
+                </div>
+
+
+                <div>
+                    <strong id="totalWins">
+                        0
+                    </strong>
+
+                    <small>
+                        Wins
+                    </small>
+                </div>
+
+
+                <div>
+                    <strong id="totalLosses">
+                        0
+                    </strong>
+
+                    <small>
+                        Losses
+                    </small>
+                </div>
+
+
+                <div>
+                    <strong id="totalDraws">
+                        0
+                    </strong>
+
+                    <small>
+                        Draws
+                    </small>
+                </div>
+
+
+                <div>
+                    <strong id="winRate">
+                        0%
+                    </strong>
+
+                    <small>
+                        Win Rate
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MATCH HISTORY -->
+        <section class="history-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <span>RECENT MATCHES</span>
+                    <h3>Match history</h3>
+                </div>
+
+                <button
+                    id="clearHistory"
+                    class="clear-history">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                id="historyList"
+                class="history-list">
+
+                <div class="empty-history">
+                    No matches played yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+    </div>
+
+
+    <!-- RESULT POPUP -->
+    <div
+        class="message hidden"
+        id="message">
+
+        <div class="message-box">
+
+            <div
+                id="messageIcon"
+                class="message-icon">
+                🏆
+            </div>
+
+            <div
+                id="messageSmall"
+                class="message-small">
+                GAME OVER
+            </div>
+
+            <h2 id="messageTitle">
+                Player X Wins!
+            </h2>
+
+            <p id="messageText">
+                Great game!
+            </p>
+
+            <button id="playAgainBtn">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="1.js"></script>
+
+</body>
+
+</html>
